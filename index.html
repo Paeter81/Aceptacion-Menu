@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Calculadora de aceptación de menús</title>
 <link rel="manifest" href="./manifest.webmanifest">
-<meta id="app-build" name="app-build" content="123c254b33">
+<meta id="app-build" name="app-build" content="2ffcdf4e0b">
 <meta name="theme-color" content="#0c4a6e">
 <meta name="color-scheme" content="light dark">
 <script>
@@ -66,15 +66,18 @@
   html.dark.bg-slate-50, html.dark body.bg-slate-50 { background-color:rgb(11,18,32); }
   html.dark body .bg-amber-100 { background-color:rgba(245,158,11,0.16); }
   html.dark body .bg-amber-50 { background-color:rgba(245,158,11,0.1); }
+  html.dark body .bg-brand-100 { background-color:rgba(2,132,199,0.16); }
   html.dark body .bg-brand-50 { background-color:rgba(2,132,199,0.1); }
   html.dark body .bg-emerald-100 { background-color:rgba(16,185,129,0.16); }
   html.dark body .bg-emerald-50 { background-color:rgba(16,185,129,0.1); }
+  html.dark body .bg-indigo-50 { background-color:rgba(99,102,241,0.1); }
   html.dark body .bg-rose-50 { background-color:rgba(244,63,94,0.1); }
   html.dark body .bg-sky-50 { background-color:rgba(14,165,233,0.1); }
   html.dark body .bg-slate-100 { background-color:#1e2a45; }
   html.dark body .bg-slate-200 { background-color:#2b3a5c; }
   html.dark body .bg-slate-50 { background-color:#18233b; }
   html.dark body .bg-white { background-color:#121b2e; }
+  html.dark body .bg-white\/70 { background-color:rgba(18,27,46,0.7); }
   html.dark body .bg-white\/90 { background-color:rgba(18,27,46,0.9); }
   html.dark body .border-amber-200 { border-color:rgba(245,158,11,0.3); }
   html.dark body .border-emerald-200 { border-color:rgba(16,185,129,0.3); }
@@ -84,6 +87,7 @@
   html.dark body .border-slate-100 { border-color:#1f2b46; }
   html.dark body .border-slate-200 { border-color:#2a3858; }
   html.dark body .focus\:bg-white:focus { background-color:#121b2e; }
+  html.dark body .hover\:bg-brand-100:hover { background-color:rgba(2,132,199,0.16); }
   html.dark body .hover\:bg-slate-100:hover { background-color:#1e2a45; }
   html.dark body .hover\:bg-slate-200:hover { background-color:#2b3a5c; }
   html.dark body .hover\:bg-slate-50\/80:hover { background-color:rgba(24,35,59,0.8); }
@@ -165,7 +169,7 @@
     <div class="px-4 sm:px-5 pb-5 pt-1 text-sm text-slate-600 leading-relaxed space-y-4">
       <ol class="list-decimal list-inside space-y-1.5 text-xs text-slate-700 bg-slate-50 p-3.5 rounded-xl">
         <li><strong>Comensales:</strong> anota los asistentes (y los faltantes, si los hay) de Infantil y Primaria.</li>
-        <li><strong>Menú del día:</strong> pulsa un día del calendario (con las flechas cambias de semana). El primer plato, el segundo y la guarnición se cargan solos.</li>
+        <li><strong>Menú del día:</strong> pulsa un día del calendario, o usa «Hoy» y las flechas ‹ › para pasar de un día a otro. Los platos se cargan solos.</li>
         <li><strong>Barquetas y sobras:</strong> introduce las barquetas recibidas y las sobras (kg) de cada plato.</li>
         <li><strong>Calcular:</strong> pulsa el botón de la calculadora (barra de abajo) para ver el % de residuo y la clasificación de cada plato, por ciclo.</li>
       </ol>
@@ -194,15 +198,20 @@
 
   <!-- Calendario del menú oficial -->
   <section id="sec-calendario" class="scroll-mt-4 bg-white rounded-2xl shadow-sm ring-1 ring-slate-900/5 p-4 sm:p-5 space-y-3">
-    <div class="flex items-center justify-between gap-2 flex-wrap">
+    <div class="flex items-center justify-between gap-2">
       <div class="min-w-0">
         <p class="text-sm font-semibold text-slate-800 flex items-center gap-2">
           <i class="fa-solid fa-calendar-days text-brand-500"></i>
-          <span>Calendario del menú</span>
+          <span class="truncate">Calendario del menú</span>
         </p>
         <p class="text-xs text-slate-400 mt-0.5">Pulsa un día para cargarlo</p>
       </div>
-      <span id="selected-date" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-brand-50 text-brand-700">Sin fecha seleccionada</span>
+      <button id="cal-today" type="button" class="shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold bg-brand-50 text-brand-700 hover:bg-brand-100 active:scale-95 transition">Hoy</button>
+    </div>
+    <div class="flex items-center gap-2">
+      <button id="day-prev" type="button" disabled aria-label="Día anterior" class="w-11 h-11 shrink-0 rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200 disabled:opacity-40 disabled:pointer-events-none transition"><i class="fa-solid fa-chevron-left"></i></button>
+      <div id="selected-date" class="flex-1 min-w-0 text-center text-sm font-semibold text-slate-800 bg-slate-50 rounded-xl px-3 py-2.5 truncate">Sin fecha seleccionada</div>
+      <button id="day-next" type="button" disabled aria-label="Día siguiente" class="w-11 h-11 shrink-0 rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200 disabled:opacity-40 disabled:pointer-events-none transition"><i class="fa-solid fa-chevron-right"></i></button>
     </div>
     <div class="flex items-center gap-2 sm:justify-center">
       <button id="prev-week" type="button" class="w-10 h-10 shrink-0 rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200 transition" aria-label="Semana anterior"><i class="fa-solid fa-chevron-left"></i></button>
@@ -389,16 +398,13 @@
   </div>
 
   <!-- Resultados -->
-  <section id="out" class="scroll-mt-4 hidden grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 pt-2">
-    <div id="cycle-tabs" role="tablist" class="md:hidden md:col-span-2 grid grid-cols-2 gap-1 p-1 rounded-xl bg-slate-100">
-      <button id="tab-inf" type="button" role="tab" aria-selected="true" class="py-2 rounded-lg text-sm font-semibold transition bg-white text-slate-900 shadow-sm"><i class="fa-solid fa-child mr-1.5 text-slate-400"></i>Infantil</button>
-      <button id="tab-prim" type="button" role="tab" aria-selected="false" class="py-2 rounded-lg text-sm font-semibold transition text-slate-500"><i class="fa-solid fa-graduation-cap mr-1.5 text-slate-400"></i>Primaria</button>
-    </div>
-    <div id="c1" class="bg-white rounded-2xl shadow-sm ring-1 ring-slate-900/5 p-4 sm:p-5 flex flex-col gap-4 md:flex"></div>
-    <div id="c2" class="bg-white rounded-2xl shadow-sm ring-1 ring-slate-900/5 p-4 sm:p-5 flex flex-col gap-4 md:flex hidden"></div>
-    <div id="c3" class="hidden md:col-span-2 bg-white rounded-2xl shadow-sm ring-1 ring-slate-900/5 p-4 sm:p-5 space-y-3"></div>
-    <div id="out-actions" class="md:col-span-2 flex justify-end">
-      <button id="copy-summary" type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 active:scale-[0.98] transition flex items-center gap-2"><i class="fa-solid fa-copy text-slate-400"></i><span>Copiar resumen</span></button>
+  <section id="out" class="scroll-mt-4 hidden grid pt-2">
+    <div class="bg-white rounded-2xl shadow-sm ring-1 ring-slate-900/5 p-4 sm:p-5">
+      <div class="flex items-center justify-between gap-3 mb-3">
+        <p class="flex items-center gap-2 font-semibold text-slate-900 min-w-0"><i class="fa-solid fa-chart-pie text-slate-400"></i><span>Resultados</span><span id="out-day" class="text-xs font-normal text-slate-400 truncate"></span></p>
+        <button id="copy-summary" type="button" title="Copiar el resumen para pegarlo en el registro" class="shrink-0 px-3 py-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 active:scale-[0.98] transition flex items-center gap-2"><i class="fa-solid fa-copy text-slate-400"></i><span>Copiar</span></button>
+      </div>
+      <div id="out-rows"></div>
     </div>
   </section>
 
@@ -422,7 +428,7 @@
 <footer class="bg-white border-t border-slate-200 mt-6 sm:mt-12 pt-6 pb-[calc(6rem+env(safe-area-inset-bottom))] text-center text-xs text-slate-500">
   <div class="max-w-5xl mx-auto px-4">
     <p>Calculadora de Aceptabilidad de Menús Escolares • Registro oficial unificado IT6.5-23</p>
-    <p class="mt-1 font-semibold text-slate-400">Versión 5.5</p>
+    <p class="mt-1 font-semibold text-slate-400">Versión 5.6</p>
   </div>
 </footer>
 
@@ -576,6 +582,8 @@ function weekLabel(week){
     ? `Semana ${a.getUTCDate()}–${b.getUTCDate()} ${m(a.getUTCMonth())}`
     : `Semana ${a.getUTCDate()} ${m(a.getUTCMonth())}–${b.getUTCDate()} ${m(b.getUTCMonth())}`;
 }
+const todayISO=()=>{ const t=new Date(); return isoDate(new Date(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate()))); };
+const daysSorted=[...menuCalendar].sort((a,b)=>a.date.localeCompare(b.date));
 // Semana actual; si hoy no tiene menú (fin de semana, fuera de calendario) la siguiente, o la última.
 function findInitialWeek(){
   const t=new Date(); const today=isoDate(new Date(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())));
@@ -583,6 +591,35 @@ function findInitialWeek(){
   return idx>=0 ? idx : availableWeeks.length-1;
 }
 let currentWeekIndex=findInitialWeek();
+
+// ---------- Día anterior / siguiente y «Hoy» ----------
+function syncDayNav(){
+  const i=currentSelectedDate ? daysSorted.findIndex(m=>m.date===currentSelectedDate) : -1;
+  $('day-prev').disabled = i<=0;
+  $('day-next').disabled = i<0 || i>=daysSorted.length-1;
+}
+// center=false: al pulsar un día de la tira no se mueve la tira; con flechas u «Hoy» se salta a su semana y se centra.
+function selectDay(menu,center=true){
+  const wi=availableWeeks.findIndex(w=>w.items.some(x=>x.date===menu.date)); if(wi>=0) currentWeekIndex=wi;
+  onDayClick(menu);                 // no hace nada si el día ya estaba seleccionado
+  syncDayNav();
+  renderCalendar(!center);
+}
+function stepDay(delta){
+  const i=daysSorted.findIndex(m=>m.date===currentSelectedDate), m=daysSorted[i+delta];
+  if(i>=0 && m) selectDay(m);
+}
+function goToday(){
+  const t=todayISO();
+  let m=daysSorted.find(x=>x.date===t); const exact=!!m;
+  if(!m) m=daysSorted.find(x=>x.date>t) || daysSorted[daysSorted.length-1];   // fin de semana o fuera del calendario: el día más cercano
+  if(!m) return;
+  selectDay(m);
+  if(!exact){
+    const n=$('menu-load-notice'), prev=n.classList.contains('hidden') ? '' : n.querySelector('span').textContent+' · ';
+    showNotice(prev+`Hoy no hay menú; se muestra el día más cercano (${m.label}).`);
+  }
+}
 
 function onDayClick(menu){
   if(currentSelectedDate===menu.date) return;   // no pisar lo que se esté escribiendo
@@ -593,8 +630,11 @@ function onDayClick(menu){
   const restored=!drafted && restoreHistory(menu.date);
   grams();
   if(missing.length) showNotice('Falta en la tabla de raciones: '+missing.join('; '),true);
-  else showNotice(drafted ? 'Borrador recuperado: tienes datos sin calcular.' : restored ? 'Resultados anteriores recuperados del historial.' : `Menú cargado: ${menu.label}`);
+  else if(drafted) showNotice('Borrador recuperado: tienes datos sin calcular.');
+  else if(restored) showNotice('Resultados anteriores recuperados del historial.');
+  else $('menu-load-notice').classList.add('hidden');   // lo normal no necesita aviso
   if(restored) calculate(false); else { $('out').classList.add('hidden'); $('err').classList.add('hidden'); }
+  syncDayNav();
   renderCalendar();
 }
 
@@ -606,6 +646,7 @@ function renderCalendar(keepScroll=true){
   select.value=String(currentWeekIndex);
   const week=availableWeeks[currentWeekIndex];
   if(!week){ host.innerHTML='<p class="text-sm text-slate-400 italic px-1">Sin menú cargado.</p>'; return; }
+  const todayStr=todayISO();
   let html='<div id="week-days" class="relative flex gap-2 overflow-x-auto snap-x snap-mandatory py-1 px-1 -mx-1">';
   week.items.forEach(menu=>{
     const selected=currentSelectedDate===menu.date;
@@ -615,6 +656,7 @@ function renderCalendar(keepScroll=true){
       <div class="flex items-center justify-between gap-2 mb-1.5">
         <div class="flex items-center gap-1.5 min-w-0">
           <span class="text-sm font-semibold ${selected?'text-brand-700':'text-slate-800'}">${menu.label}</span>
+          ${menu.date===todayStr?'<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-brand-100 text-brand-700">Hoy</span>':''}
           ${menu.festivo?'<span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800">Festivo</span>':''}
         </div>
         <span class="flex items-center gap-1.5 shrink-0">${done?'<i class="fa-solid fa-check text-brand-600 text-xs" title="Cálculo guardado"></i>':''}${hasDraft(menu.date)?'<i class="fa-solid fa-pen text-slate-400 text-xs" title="Borrador sin calcular"></i>':''}</span>
@@ -637,13 +679,17 @@ function renderCalendar(keepScroll=true){
   }
   host.querySelectorAll('[data-date]').forEach(btn=>btn.addEventListener('click',()=>{
     const menu=menuCalendar.find(x=>x.date===btn.dataset.date);
-    if(menu) onDayClick(menu);
+    if(menu) selectDay(menu,false);
   }));
 }
 $('prev-week').addEventListener('click',()=>{ if(currentWeekIndex>0){currentWeekIndex--; renderCalendar(false);}});
 $('next-week').addEventListener('click',()=>{ if(currentWeekIndex<availableWeeks.length-1){currentWeekIndex++; renderCalendar(false);}});
 $('week-select').addEventListener('change',e=>{currentWeekIndex=Number(e.target.value);renderCalendar(false);});
 renderCalendar(false);
+$('day-prev').addEventListener('click',()=>stepDay(-1));
+$('day-next').addEventListener('click',()=>stepDay(1));
+$('cal-today').addEventListener('click',goToday);
+syncDayNav();
 
 // ---------- Cálculo y resultados ----------
 function calcDish(as,na,d){
@@ -659,55 +705,47 @@ function calcCycle(as,na,dishes){
   return { hasAsistentes:as>0, totalRaciones:as+na, dishes:dishes.map(d=>calcDish(as,na,d)) };
 }
 
-function buildCycleCardHtml(cycle,res,dishes){
-  const icon = cycle === 'Infantil' ? 'fa-child' : 'fa-graduation-cap';
-  const dishCards = dishes.map((d,i)=>{
-    const r=res.dishes[i];
-    const pctTxt=r.pct.toLocaleString('es-ES',{minimumFractionDigits:1,maximumFractionDigits:1});
-    const width=Math.max(0,Math.min(100,r.pct));
-    const stat=(label,val)=>`<div><dt class="text-slate-400">${label}</dt><dd class="font-semibold text-slate-700 tabular-nums">${val}</dd></div>`;
-    return `
-      <div class="rounded-xl bg-slate-50 p-4">
-        <div class="flex items-start justify-between gap-3">
-          <div class="min-w-0">
-            <p class="text-xs text-slate-500">${d.title}</p>
-            <p class="text-sm font-semibold text-slate-900 leading-snug">${d.name}</p>
-          </div>
-          ${r.hasAsistentes ? `<span class="shrink-0 text-xs font-semibold px-2.5 py-1 rounded-full ${r.info.badge}">${r.info.tag}</span>` : ''}
+// Resultados: cada plato muestra Infantil y Primaria lado a lado, cada ciclo con su color.
+const CYCLE_STYLE={
+  Infantil:{icon:'fa-child',head:'bg-sky-600',body:'bg-sky-50'},
+  Primaria:{icon:'fa-graduation-cap',head:'bg-indigo-600',body:'bg-indigo-50'}
+};
+function resultCell(cycle,r){
+  const s=CYCLE_STYLE[cycle];
+  const head=`<div class="${s.head} text-white text-xs font-semibold px-3 py-1.5 flex items-center gap-1.5"><i class="fa-solid ${s.icon}"></i><span class="truncate">${cycle}</span></div>`;
+  if(!r.hasAsistentes) return `<div class="rounded-xl overflow-hidden min-w-0 ${s.body}">${head}<p class="px-3 py-3 text-xs italic text-slate-400">Sin asistentes</p></div>`;
+  const pct=r.pct.toLocaleString('es-ES',{minimumFractionDigits:1,maximumFractionDigits:1});
+  const w=Math.max(0,Math.min(100,r.pct));
+  const row=(l,v)=>`<div class="flex justify-between gap-2"><dt>${l}</dt><dd class="font-semibold text-slate-700 tabular-nums">${K(v)}</dd></div>`;
+  return `<div class="rounded-xl overflow-hidden min-w-0 ${s.body}" title="${r.info.text}">
+      ${head}
+      <div class="p-3">
+        <div class="flex items-center justify-between gap-2">
+          <p class="text-lg font-bold tabular-nums tracking-tight ${r.info.textCol}">${pct}<span class="text-xs font-semibold"> %</span></p>
+          <span class="shrink-0 text-[11px] font-semibold px-2 py-0.5 rounded-full ${r.info.badge}">${r.info.tag}</span>
         </div>
-        ${r.hasAsistentes ? `
-        <div class="mt-3 flex items-baseline gap-1 ${r.info.textCol}">
-          <span class="text-4xl font-bold tabular-nums tracking-tight">${pctTxt}</span><span class="text-lg font-semibold">%</span>
-          <span class="ml-1 text-xs font-medium text-slate-500">de residuo</span>
-        </div>
-        <div class="mt-2 h-2 rounded-full bg-slate-200 overflow-hidden" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(width)}">
-          <div class="bar-grow h-full rounded-full ${r.info.bar}" style="width:${width}%"></div>
-        </div>
-        <p class="mt-2 text-xs font-medium ${r.info.textCol}">${r.info.text}</p>
-        <dl class="mt-3 grid grid-cols-3 gap-2 text-xs">${stat('Kg totales',K(r.e))}${stat('No servidos',K(r.ns))}${stat('Sobras de plato',K(r.sp))}</dl>
-        ` : '<p class="mt-3 text-sm text-slate-400 italic">No hay asistentes registrados para este ciclo.</p>'}
-      </div>`;
+        <div class="mt-1.5 h-1.5 rounded-full bg-white/70 overflow-hidden" role="progressbar" aria-label="% de residuo ${cycle}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(w)}"><div class="bar-grow h-full rounded-full ${r.info.bar}" style="width:${w}%"></div></div>
+        <dl class="mt-2 space-y-0.5 text-[11px] text-slate-500">${row('Total',r.e)}${row('<span class="sm:hidden">No serv.</span><span class="hidden sm:inline">No servidos</span>',r.ns)}${row('Sobras',r.sp)}</dl>
+      </div>
+    </div>`;
+}
+function buildResultsHtml(platos,resInf,resPrim){
+  const rows=platos.map((p,i)=>{
+    const ri=resInf.dishes[i], rp=resPrim.dishes[i];
+    const rac=p.barq>0 ? `<span class="shrink-0 text-xs font-semibold px-2.5 py-1 rounded-lg bg-brand-50 text-brand-700" title="${p.barq} barq. × ${fmtRac(p.mix)} rac.">${p.raciones} raciones</span>` : '';
+    return `<div class="${i?'pt-3 mt-3 border-t border-slate-100 md:pt-0 md:mt-0 md:border-0':''}">
+      <div class="flex items-start justify-between gap-2">
+        <div class="min-w-0"><p class="text-xs text-slate-500">${p.title}</p><p class="text-sm font-semibold text-slate-900 leading-snug">${p.name}</p></div>${rac}
+      </div>
+      <div class="mt-2 grid grid-cols-2 gap-2">${resultCell('Infantil',ri)}${resultCell('Primaria',rp)}</div>
+    </div>`;
   }).join('');
-
-  return `
-    <div class="flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2 font-semibold text-slate-900"><i class="fa-solid ${icon} text-slate-400"></i><span>${cycle}</span></div>
-      <span class="text-xs text-slate-500">${res.totalRaciones} raciones previstas</span>
-    </div>
-    ${dishCards || '<div class="text-sm text-slate-400 italic">No hay platos seleccionados.</div>'}`;
+  const cols=platos.length>=3?'md:grid-cols-3':'md:grid-cols-2';
+  return `<div class="md:grid ${cols} md:gap-5">${rows}</div>
+    <p class="mt-4 text-[11px] leading-relaxed text-slate-400">Consumo: MB muy bajo · B bajo · M moderado · A alto · MA muy alto</p>`;
 }
 
 const scrollToEl=(el,block)=>el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block});
-function buildBarquetasHtml(rows){
-  const items=rows.map(r=>`
-    <div class="rounded-xl bg-slate-50 p-3 text-xs min-w-0">
-      <div class="text-slate-500">${r.title}</div>
-      <div class="font-semibold text-slate-900 text-sm truncate" title="${r.name}">${r.name}</div>
-      <div class="mt-1 text-slate-600">${r.barq} barq. × ${fmtRac(r.mix)} rac. = <strong class="text-brand-700">${Math.round(r.barq*r.mix)} raciones</strong></div>
-    </div>`).join('');
-  return `<div class="flex flex-wrap items-center gap-x-2 font-semibold text-slate-900"><i class="fa-solid fa-box text-slate-400"></i><span>Barquetas</span><span class="text-xs font-normal text-slate-400">raciones por barqueta: media ponderada Infantil + Primaria</span></div>
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">${items}</div>`;
-}
 function showError(msg){
   $('err-text').textContent=msg;
   $('err').classList.remove('hidden');
@@ -751,17 +789,10 @@ function calculate(save=true){
   const primDishes=slots.map(s=>{const d=s.arr[s.idx];return {title:s.title,name:d[0],g:d[2],sp:s.spP};});
   const resInf=calcCycle(asInf,naInf,infDishes);
   const resPrim=calcCycle(asPrim,naPrim,primDishes);
-  $('c1').innerHTML=buildCycleCardHtml('Infantil',resInf,infDishes);
-  $('c2').innerHTML=buildCycleCardHtml('Primaria',resPrim,primDishes);
-  // En móvil se ve un ciclo cada vez: si el activo no tiene asistentes, se muestra el otro.
-  if(activeCycle==='inf' && !resInf.hasAsistentes && resPrim.hasAsistentes) setCycleTab('prim');
-  else if(activeCycle==='prim' && !resPrim.hasAsistentes && resInf.hasAsistentes) setCycleTab('inf');
-  else setCycleTab(activeCycle);
-  const barqRows=slots.filter(s=>s.barq>0).map(s=>({title:s.title,name:s.arr[s.idx][0],barq:s.barq,mix:racMix(s.arr[s.idx],asInf,asPrim)}));
-  $('c3').innerHTML=barqRows.length ? buildBarquetasHtml(barqRows) : '';
-  $('c3').classList.toggle('hidden',!barqRows.length);
   const platosSummary=slots.map(s=>{ const mix=racMix(s.arr[s.idx],asInf,asPrim); return {title:s.title,name:s.arr[s.idx][0],barq:s.barq,mix,raciones:Math.round(s.barq*mix)}; });
   lastResult={label:(menuCalendar.find(x=>x.date===currentSelectedDate)||{}).label||'',asInf,naInf,asPrim,naPrim,platos:platosSummary,resInf,resPrim};
+  $('out-rows').innerHTML=buildResultsHtml(platosSummary,resInf,resPrim);
+  $('out-day').textContent=lastResult.label ? '· '+lastResult.label : '';
   $('out').classList.remove('hidden');
   $('out').classList.add('grid');
   $('out').classList.remove('anim-in'); void $('out').offsetWidth; $('out').classList.add('anim-in');
@@ -782,23 +813,6 @@ function calculate(save=true){
   }
   return true;
 }
-
-// Pestañas Infantil / Primaria (solo se ven en móvil; en pantallas anchas se muestran los dos ciclos).
-let activeCycle='inf';
-function setCycleTab(c){
-  activeCycle=c;
-  $('c1').classList.toggle('hidden',c!=='inf');
-  $('c2').classList.toggle('hidden',c!=='prim');
-  [['inf','tab-inf'],['prim','tab-prim']].forEach(([k,id])=>{
-    const on=k===c, b=$(id);
-    b.setAttribute('aria-selected',String(on));
-    ['bg-white','shadow-sm','text-slate-900'].forEach(x=>b.classList.toggle(x,on));
-    b.classList.toggle('text-slate-500',!on);
-  });
-}
-$('tab-inf').addEventListener('click',()=>setCycleTab('inf'));
-$('tab-prim').addEventListener('click',()=>setCycleTab('prim'));
-setCycleTab('inf');
 
 // Tema claro / oscuro / automático (se recuerda en este navegador).
 const THEME_KEY='calculadoraMenusTema';
@@ -920,7 +934,7 @@ $('copy-summary').onclick=async()=>{
   const ok=await copyText(buildSummaryText(lastResult));
   const sp=$('copy-summary').querySelector('span');
   sp.textContent=ok?'Copiado':'No se pudo copiar';
-  setTimeout(()=>{ sp.textContent='Copiar resumen'; },1800);
+  setTimeout(()=>{ sp.textContent='Copiar'; },1800);
 };
 
 // ---------- Copia de seguridad ----------
@@ -1059,6 +1073,7 @@ $('clear').onclick=()=>{
   [1,2,3].forEach(n=>{ $('sum'+n).textContent=''; });
   showPlatos(false);
   $('selected-date').textContent='Sin fecha seleccionada';
+  syncDayNav();
   ['menu-load-notice','out','err'].forEach(id=>$(id).classList.add('hidden'));
   grams();
   renderCalendar();
