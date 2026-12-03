@@ -1,14 +1,8 @@
 /* datos.js · Datos del periodo: menú del calendario, tabla de raciones y equivalencias de nombres.
- *
- * Es lo único que hay que cambiar al empezar un periodo nuevo; no hace falta tocar index.html.
- * Se carga con una etiqueta <script>, así que también funciona abriendo index.html con doble clic.
- * Si algún plato del menú no está en la tabla, la página lo avisa arriba al abrirse.
  */
 window.DATOS = {
   periodo: 'Diciembre 2026 - Enero 2027',
 
-  // Calendario: un objeto por día.
-  //   f = primer plato, s = segundo plato, g = guarnición (null si ese día no hay), festivo: true si es festivo.
   menu: [
   // MENÚ OCTUBRE / NOVIEMBRE 2026
   {date:'2026-10-05', label:'Lun 5 Oct', f:'Potaje de Lentejas con Calabaza ECO', s:'Jureles al Horno', g:'Ensalada de Lechuga y Maíz'},
@@ -67,14 +61,16 @@ window.DATOS = {
   {date:'2026-12-21', label:'Lun 21 Dic', f:'Potaje de Alubias Blancas ECO', s:'Tiras de Pollo al Horno Adobadas', g:'Ensalada Clásica'},
   {date:'2026-12-22', label:'Mar 22 Dic', f:'Crema de Calabacín ECO', s:'Hamburguesa de Pavo a la Plancha con Salsa Rondeña', g:'Patatas Panaderas al Vapor ECO'},
   {date:'2026-12-23', label:'Mié 23 Dic', f:'Arroz Hervido con Tomate Frito', s:'Tortilla de Patatas con Calabacín', g:'Ensalada Mézclum'},
-  {date:'2026-12-24', label:'Jue 24 Dic', festivo:true},
-  {date:'2026-12-25', label:'Vie 25 Dic', festivo:true},
-  {date:'2026-12-28', label:'Lun 28 Dic', festivo:true},
-  {date:'2026-12-29', label:'Mar 29 Dic', festivo:true},
-  {date:'2026-12-30', label:'Mié 30 Dic', festivo:true},
-  {date:'2026-12-31', label:'Jue 31 Dic', festivo:true},
+  
+  // FESTIVOS DICIEMBRE (Añadido f y s para que no de error)
+  {date:'2026-12-24', label:'Jue 24 Dic', festivo:true, f:'Festivo', s:'Festivo', g:null},
+  {date:'2026-12-25', label:'Vie 25 Dic', festivo:true, f:'Festivo', s:'Festivo', g:null},
+  {date:'2026-12-28', label:'Lun 28 Dic', festivo:true, f:'Festivo', s:'Festivo', g:null},
+  {date:'2026-12-29', label:'Mar 29 Dic', festivo:true, f:'Festivo', s:'Festivo', g:null},
+  {date:'2026-12-30', label:'Mié 30 Dic', festivo:true, f:'Festivo', s:'Festivo', g:null},
+  {date:'2026-12-31', label:'Jue 31 Dic', festivo:true, f:'Festivo', s:'Festivo', g:null},
 
-  // MENÚ ENERO 2027 (Del 7 al 22 de enero)
+  // MENÚ ENERO 2027
   {date:'2027-01-07', label:'Jue 7 Ene', f:'Crema de Verduras ECO', s:'Jamoncito de Pollo al Horno en Salsa', g:'Ensalada Campestre'},
   {date:'2027-01-08', label:'Vie 8 Ene', f:'Arroz Hervido con Tomate Frito', s:'Tortilla de Patatas con Calabacín', g:'Ensalada Mézclum'},
   {date:'2027-01-11', label:'Lun 11 Ene', f:'Potaje de Alubias Blancas con Calabacín ECO', s:'Tortilla de Patatas con Cebolla', g:'Tomate Natural'},
@@ -89,9 +85,6 @@ window.DATOS = {
   {date:'2027-01-22', label:'Vie 22 Ene', f:'Arroz Hervido con Tomate Frito', s:'Hamburguesa de Pavo a la Plancha con Salsa Rondeña', g:'Ensalada Clásica'}
 ],
 
-  // Tabla de raciones. 
-  // Formato: [nombre, g Infantil, g Primaria, raciones/barqueta, raciones/barqueta]
-  // NOTA: He igualado el número de raciones al valor de la columna "Primaria" de la tabla oficial.
   raciones: {
     primeros: [
       ["Arroz con Pisto ECO", 173, 207, 11, 11],
@@ -166,8 +159,6 @@ window.DATOS = {
     ]
   },
 
-  // Nombres del calendario que se escriben distinto en la tabla:  'nombre en el calendario': 'nombre en la tabla'
-  // (no distingue mayúsculas, tildes ni "ECO" ni "(guarnición)")
   alias: {
     "Albóndigas de Pollo al Horno a la Jardinera": "Albóndigas de Pollo a la Jardinera",
     "Albóndigas de Cerdo al Horno con Salsa de Tomate": "Albóndigas de Cerdo con Tomate",
@@ -176,6 +167,10 @@ window.DATOS = {
     "Patatas Panaderas al Horno a la Provenzal": "Patatas a la Provenzal ECO",
     "Arroz Pilaf Salteado ECO": "Arroz Pilaf ECO",
     "Crema de Zanahoria ECO": "Crema de Zanahorias ECO",
-    "Jureles al Horno": "Jureles al Horno Encebollados"
+    "Jureles al Horno": "Jureles al Horno Encebollados",
+    
+    // AÑADIDOS PARA CORREGIR LOS ERRORES DE ESTA SEMANA:
+    "Ensalada de Lechuga, Tomate y Huevo cocido": "Ensalada de Lechuga, Tomate, Huevo cocido y Maíz",
+    "Ensalada de Tomate, Maíz y Queso Fresco": "Ensalada de Lechuga, Tomate, Queso Fresco y Maíz"
   }
 };
