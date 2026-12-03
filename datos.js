@@ -62,7 +62,7 @@ window.DATOS = {
   {date:'2026-12-22', label:'Mar 22 Dic', f:'Crema de Calabacín ECO', s:'Hamburguesa de Pavo a la Plancha con Salsa Rondeña', g:'Patatas Panaderas al Vapor ECO'},
   {date:'2026-12-23', label:'Mié 23 Dic', f:'Arroz Hervido con Tomate Frito', s:'Tortilla de Patatas con Calabacín', g:'Ensalada Mézclum'},
   
-  // FESTIVOS DICIEMBRE (Ahora se mostrará "Festivo" sin dar errores)
+  // FESTIVOS DICIEMBRE
   {date:'2026-12-24', label:'Jue 24 Dic', festivo:true, f:'Festivo', s:'Festivo', g:null},
   {date:'2026-12-25', label:'Vie 25 Dic', festivo:true, f:'Festivo', s:'Festivo', g:null},
   {date:'2026-12-28', label:'Lun 28 Dic', festivo:true, f:'Festivo', s:'Festivo', g:null},
@@ -109,7 +109,7 @@ window.DATOS = {
       ["Potaje de Alubias Blancas con Calabacín ECO", 163, 299, 7, 7],
       ["Potaje de Lentejas con Calabaza ECO", 158, 289, 8, 8],
       ["Puchero ECO", 154, 283, 8, 8],
-      ["Festivo", 0, 0, 1, 1] // <--- Añadido para que no de error
+      ["Festivo", 1, 1, 1, 1] // <--- Puesto a 1 en vez de 0 para que sea válido
     ],
     segundos: [
       ["Abadejo al Horno a las Finas Hierbas", 72, 103, 14, 14],
@@ -144,7 +144,7 @@ window.DATOS = {
       ["Tiras de Pollo al Horno Adobadas", 62, 119, 12, 12],
       ["Tortilla de Patatas con Calabacín", 100, 100, 16, 16],
       ["Tortilla de Patatas con Cebolla", 116, 116, 12, 12],
-      ["Festivo", 0, 0, 1, 1] // <--- Añadido para que no de error
+      ["Festivo", 1, 1, 1, 1] // <--- Puesto a 1 en vez de 0 para que sea válido
     ],
     guarniciones: [
       ["Patatas Panaderas al Vapor ECO", 63, 84, 14, 14],
