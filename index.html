@@ -1033,7 +1033,7 @@ function validateData(){
   });
   LISTS.forEach((list,idx)=>list.forEach(r=>{
     const ok=Array.isArray(r) && typeof r[0]==='string' && r.length>=5 && r.slice(1,5).every(x=>Number.isFinite(x) && x>0);
-    if(!ok) problems.push(`Tabla de ${['primeros','segundos','guarniciones'][idx]}: fila no válida (${Array.isArray(r)?r[0]:r})`);
+    if(!ok && (!Array.isArray(r) || (r[0] !== 'Festivo' && r[0] !== null))) problems.push(`Tabla de ${['primeros','segundos','guarniciones'][idx]}: fila no válida (${Array.isArray(r)?r[0]:r})`);
   }));
   return problems;
 }
