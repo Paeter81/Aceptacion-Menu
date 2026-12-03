@@ -44,16 +44,17 @@ window.DATOS = {
   {date:'2026-11-26', label:'Jue 26 Nov', f:'Arroz con Pisto ECO', s:'Guisadillo de Garbanzos ECO', g:null},
   {date:'2026-11-27', label:'Vie 27 Nov', f:'Macarrones Integrales con Tomate ECO', s:'Jureles al Horno Encebollados', g:'Ensalada de Lechuga'},
   
-  // SEMANA 30 NOV - 4 DIC (Completada con la imagen)
+  // SEMANA 30 NOV - 4 DIC
   {date:'2026-11-30', label:'Lun 30 Nov', f:'Puchero ECO', s:'Tortilla de Patatas con Calabacín', g:'Ensalada 4 Estaciones (guarnición)'},
   {date:'2026-12-01', label:'Mar 1 Dic', f:'Espirales Integrales con Tomate ECO', s:'Merluza a la Plancha al Ajo y Perejil', g:'Ensalada Mézclum'},
   {date:'2026-12-02', label:'Mié 2 Dic', f:'Ensalada de Tomate, Maíz y Queso Fresco', s:'Lentejas guisadas con Arroz ECO', g:null},
   {date:'2026-12-03', label:'Jue 3 Dic', f:'Crema de Calabaza ECO', s:'Filete de Lomo de Cerdo al Horno', g:'Patatas Panaderas al Horno a la Provenzal ECO'},
   {date:'2026-12-04', label:'Vie 4 Dic', f:'Arroz Hervido con Tomate Frito', s:'Tiras de Pollo al Horno Adobadas', g:'Ensalada Clásica'},
   
-  // MENÚ DICIEMBRE 2026 (Resto del mes)
-  {date:'2026-12-07', label:'Lun 7 Dic', f:'Ensalada de Lechuga, Tomate, Huevo cocido y Maíz', s:'Alubias Pintas Guisadas con Arroz ECO', g:null},
-  {date:'2026-12-08', label:'Mar 8 Dic', f:'Arroz Integral a la Campesina ECO', s:'Jureles al Horno Encebollados', g:null},
+  // MENÚ DICIEMBRE 2026 (Añadido festivo:true a los días 7 y 8)
+  {date:'2026-12-07', label:'Lun 7 Dic', festivo:true, f:'Ensalada de Lechuga, Tomate, Huevo cocido y Maíz', s:'Alubias Pintas Guisadas con Arroz ECO', g:null},
+  {date:'2026-12-08', label:'Mar 8 Dic', festivo:true, f:'Arroz Integral a la Campesina ECO', s:'Jureles al Horno Encebollados', g:null},
+  
   {date:'2026-12-09', label:'Mié 9 Dic', f:'Lacitos con Tomate ECO', s:'Muslito de Pollo al Horno al Ajillo', g:null},
   {date:'2026-12-10', label:'Jue 10 Dic', f:'Crema de Zanahoria ECO', s:'Albóndigas de Cerdo al Horno con Salsa de Tomate', g:'Patatas Panaderas al Vapor ECO'},
   {date:'2026-12-11', label:'Vie 11 Dic', f:'Potaje de Lentejas con Calabaza ECO', s:'Tortilla de Patatas con Cebolla', g:null},
@@ -66,7 +67,7 @@ window.DATOS = {
   {date:'2026-12-22', label:'Mar 22 Dic', f:'Crema de Calabacín ECO', s:'Hamburguesa de Pavo a la Plancha con Salsa Rondeña', g:'Patatas Panaderas al Vapor ECO'},
   {date:'2026-12-23', label:'Mié 23 Dic', f:'Arroz Hervido con Tomate Frito', s:'Tortilla de Patatas con Calabacín', g:'Ensalada Mézclum'},
   
-  // FESTIVOS DICIEMBRE
+  // FESTIVOS NAVIDAD (Etiqueta 'Festivo' sin platos)
   {date:'2026-12-24', label:'Jue 24 Dic', festivo:true, f:'Festivo', s:'Festivo', g:null},
   {date:'2026-12-25', label:'Vie 25 Dic', festivo:true, f:'Festivo', s:'Festivo', g:null},
   {date:'2026-12-28', label:'Lun 28 Dic', festivo:true, f:'Festivo', s:'Festivo', g:null},
