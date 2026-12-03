@@ -43,9 +43,15 @@ window.DATOS = {
   {date:'2026-11-25', label:'Mié 25 Nov', f:'Ensalada de Lechuga, Tomate y Huevo cocido', s:'Albóndigas de Pollo al Horno a la Jardinera', g:'Patatas Panaderas al Vapor ECO'},
   {date:'2026-11-26', label:'Jue 26 Nov', f:'Arroz con Pisto ECO', s:'Guisadillo de Garbanzos ECO', g:null},
   {date:'2026-11-27', label:'Vie 27 Nov', f:'Macarrones Integrales con Tomate ECO', s:'Jureles al Horno Encebollados', g:'Ensalada de Lechuga'},
+  
+  // SEMANA 30 NOV - 4 DIC (Completada con la imagen)
   {date:'2026-11-30', label:'Lun 30 Nov', f:'Puchero ECO', s:'Tortilla de Patatas con Calabacín', g:'Ensalada 4 Estaciones (guarnición)'},
-
-  // MENÚ DICIEMBRE 2026
+  {date:'2026-12-01', label:'Mar 1 Dic', f:'Espirales Integrales con Tomate ECO', s:'Merluza a la Plancha al Ajo y Perejil', g:'Ensalada Mézclum'},
+  {date:'2026-12-02', label:'Mié 2 Dic', f:'Ensalada de Tomate, Maíz y Queso Fresco', s:'Lentejas guisadas con Arroz ECO', g:null},
+  {date:'2026-12-03', label:'Jue 3 Dic', f:'Crema de Calabaza ECO', s:'Filete de Lomo de Cerdo al Horno', g:'Patatas Panaderas al Horno a la Provenzal ECO'},
+  {date:'2026-12-04', label:'Vie 4 Dic', f:'Arroz Hervido con Tomate Frito', s:'Tiras de Pollo al Horno Adobadas', g:'Ensalada Clásica'},
+  
+  // MENÚ DICIEMBRE 2026 (Resto del mes)
   {date:'2026-12-07', label:'Lun 7 Dic', f:'Ensalada de Lechuga, Tomate, Huevo cocido y Maíz', s:'Alubias Pintas Guisadas con Arroz ECO', g:null},
   {date:'2026-12-08', label:'Mar 8 Dic', f:'Arroz Integral a la Campesina ECO', s:'Jureles al Horno Encebollados', g:null},
   {date:'2026-12-09', label:'Mié 9 Dic', f:'Lacitos con Tomate ECO', s:'Muslito de Pollo al Horno al Ajillo', g:null},
