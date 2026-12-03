@@ -1,5 +1,3 @@
-/* datos.js · Datos del periodo: menú del calendario, tabla de raciones y equivalencias de nombres.
- */
 window.DATOS = {
   periodo: 'Diciembre 2026 - Enero 2027',
 
@@ -62,13 +60,13 @@ window.DATOS = {
   {date:'2026-12-22', label:'Mar 22 Dic', f:'Crema de Calabacín ECO', s:'Hamburguesa de Pavo a la Plancha con Salsa Rondeña', g:'Patatas Panaderas al Vapor ECO'},
   {date:'2026-12-23', label:'Mié 23 Dic', f:'Arroz Hervido con Tomate Frito', s:'Tortilla de Patatas con Calabacín', g:'Ensalada Mézclum'},
   
-  // FESTIVOS DICIEMBRE (Limpios y vacíos)
-  {date:'2026-12-24', label:'Jue 24 Dic', festivo:true, f:null, s:null, g:null},
-  {date:'2026-12-25', label:'Vie 25 Dic', festivo:true, f:null, s:null, g:null},
-  {date:'2026-12-28', label:'Lun 28 Dic', festivo:true, f:null, s:null, g:null},
-  {date:'2026-12-29', label:'Mar 29 Dic', festivo:true, f:null, s:null, g:null},
-  {date:'2026-12-30', label:'Mié 30 Dic', festivo:true, f:null, s:null, g:null},
-  {date:'2026-12-31', label:'Jue 31 Dic', festivo:true, f:null, s:null, g:null},
+  // FESTIVOS DICIEMBRE
+  {date:'2026-12-24', label:'Jue 24 Dic', festivo:true, f:'Festivo', s:'Festivo', g:null},
+  {date:'2026-12-25', label:'Vie 25 Dic', festivo:true, f:'Festivo', s:'Festivo', g:null},
+  {date:'2026-12-28', label:'Lun 28 Dic', festivo:true, f:'Festivo', s:'Festivo', g:null},
+  {date:'2026-12-29', label:'Mar 29 Dic', festivo:true, f:'Festivo', s:'Festivo', g:null},
+  {date:'2026-12-30', label:'Mié 30 Dic', festivo:true, f:'Festivo', s:'Festivo', g:null},
+  {date:'2026-12-31', label:'Jue 31 Dic', festivo:true, f:'Festivo', s:'Festivo', g:null},
 
   // MENÚ ENERO 2027
   {date:'2027-01-07', label:'Jue 7 Ene', f:'Crema de Verduras ECO', s:'Jamoncito de Pollo al Horno en Salsa', g:'Ensalada Campestre'},
@@ -108,7 +106,8 @@ window.DATOS = {
       ["Potaje de Alubias Blancas ECO", 150, 274, 8, 8],
       ["Potaje de Alubias Blancas con Calabacín ECO", 163, 299, 7, 7],
       ["Potaje de Lentejas con Calabaza ECO", 158, 289, 8, 8],
-      ["Puchero ECO", 154, 283, 8, 8]
+      ["Puchero ECO", 154, 283, 8, 8],
+      ["Festivo", 1, 1, 1, 1]
     ],
     segundos: [
       ["Abadejo al Horno a las Finas Hierbas", 72, 103, 14, 14],
@@ -142,7 +141,8 @@ window.DATOS = {
       ["Solomillo de Pollo Rustido", 76, 93, 15, 15],
       ["Tiras de Pollo al Horno Adobadas", 62, 119, 12, 12],
       ["Tortilla de Patatas con Calabacín", 100, 100, 16, 16],
-      ["Tortilla de Patatas con Cebolla", 116, 116, 12, 12]
+      ["Tortilla de Patatas con Cebolla", 116, 116, 12, 12],
+      ["Festivo", 1, 1, 1, 1]
     ],
     guarniciones: [
       ["Patatas Panaderas al Vapor ECO", 63, 84, 14, 14],
